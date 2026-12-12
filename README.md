@@ -1,3 +1,21 @@
-# New repo
+# Bruce Nigel Magaya
 
-This repo was created by a Cursor cloud agent.
+Personal executive site for Bruce Nigel Magaya: cross-border work, applied AI, autonomous-systems governance, and selected ventures. Standard Zimbabwean SME IT, accounting, tax, and legal enquiries route to [Magaya Advisory](https://magayaadvisory.co.zw/bruce/).
+
+The page is bilingual. The `EN / 中文` control switches navigation, hero, metrics, pillars, ventures, the advisory bridge, contact, and footer.
+
+## Develop
+
+```bash
+npm install
+npm run dev
+```
+
+## Build
+
+```bash
+npm run build
+npm run preview
+```
+
+`dist/` is a static build suitable for Netlify or Vercel. `netlify.toml` publishes that folder.
