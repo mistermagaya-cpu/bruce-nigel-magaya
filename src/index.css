@@ -276,6 +276,29 @@ a:focus-visible {
   line-height: 0.98;
 }
 
+.hero h1.pressure-title {
+  position: relative;
+  font-family: var(--sans);
+  font-weight: 610;
+  font-synthesis: none;
+  letter-spacing: -1.5px;
+  line-height: 1.05;
+}
+
+.pressure-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.pressure-letter {
+  display: inline-block;
+}
+
+.pressure-mark {
+  font-weight: 610;
+  opacity: 1;
+}
+
 .accent-period { color: var(--accent); }
 
 .hero-description {

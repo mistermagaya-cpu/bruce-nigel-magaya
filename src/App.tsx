@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { ConnectionMap } from "./ConnectionMap";
 import {
   advisoryUrl,
@@ -8,6 +8,7 @@ import {
   type SiteCopy,
 } from "./copy";
 import { Icon } from "./icons";
+import { PressureHeadline } from "./PressureHeadline";
 import { ProjectArt } from "./ProjectArt";
 
 const LOCALE_KEY = "bnm-locale";
@@ -145,7 +146,7 @@ export default function App() {
         <button type="button" className="nav-backdrop" aria-label={text.nav.closeMenu} onClick={closeMenu} />
       ) : null}
       <main id="main">
-        <Hero text={text} />
+        <Hero text={text} locale={locale} />
         <Pillars text={text} />
         <Ventures text={text} />
         <Bridge text={text} />
@@ -179,15 +180,39 @@ function LanguageSwitch({ locale, onChange }: { locale: Locale; onChange: (local
   );
 }
 
-function Hero({ text }: { text: SiteCopy }) {
+function HeroTitle({
+  locale,
+  text,
+  containerRef,
+}: {
+  locale: Locale;
+  text: string;
+  containerRef: RefObject<HTMLDivElement | null>;
+}) {
+  switch (locale) {
+    case "en":
+      return <PressureHeadline text={text} containerRef={containerRef} />;
+    case "zh":
+      return marked(text);
+    default: {
+      const exhaustive: never = locale;
+      throw new Error(`Unhandled locale: ${String(exhaustive)}`);
+    }
+  }
+}
+
+function Hero({ text, locale }: { text: SiteCopy; locale: Locale }) {
+  const copyRef = useRef<HTMLDivElement>(null);
   return (
     <section className="hero wrap" aria-labelledby="hero-title">
-      <div className="hero-copy">
+      <div className="hero-copy" ref={copyRef}>
         <div className="eyebrow hero-eyebrow">
           <span className="status-dot" />
           {text.hero.eyebrow}
         </div>
-        <h1 id="hero-title">{marked(text.hero.headline)}</h1>
+        <h1 id="hero-title" className={locale === "en" ? "pressure-title" : undefined}>
+          <HeroTitle locale={locale} text={text.hero.headline} containerRef={copyRef} />
+        </h1>
         <p className="hero-description">{text.hero.sub}</p>
         <div className="hero-buttons">
           <a className="button button-primary" href="#focus-areas">
