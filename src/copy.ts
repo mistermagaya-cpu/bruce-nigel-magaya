@@ -28,6 +28,7 @@ export type Venture = {
   art: VentureArt;
   artLabel: string;
   artFoot: string;
+  cta?: string;
 };
 
 export type Channel = {
@@ -112,7 +113,7 @@ const venturesEn: Venture[] = [
     id: "agro",
     name: "AgroMine Drones",
     tag: "AUTONOMOUS SYSTEMS · DPO & IT GOVERNANCE",
-    body: "Retained IT Manager & DPO (2027) plus brand, web, and investor documentation for a commercial agricultural and mining drone operator.",
+    body: "IT Manager & DPO at AgroMine Drones, overseeing the digital infrastructure that supports drone operations. Optimizing hardware and software solutions, architecting data storage solutions, and managing high-performance computing.",
     domain: "agrominedrones.com",
     href: "https://agrominedrones.com",
     art: "agro",
@@ -122,13 +123,14 @@ const venturesEn: Venture[] = [
   {
     id: "navigator",
     name: "Risk Reward Navigator",
-    tag: "DECISION INTELLIGENCE · RISK MODELING",
-    body: "Interactive decision-intelligence and strategic risk-evaluation platform built around 70+ analytical models.",
+    tag: "INTELLIGENT DECISION-MAKING",
+    body: "An Intelligent Decision-Making Platform. Think Better. Decide Smarter. Learn Continuously.",
     domain: "riskrewardnavigator.lovable.app",
     href: "https://riskrewardnavigator.lovable.app",
     art: "navigator",
-    artLabel: "CLARITY IN COMPLEXITY",
-    artFoot: "70+ STRATEGIC MODELS",
+    artLabel: "THINK BETTER",
+    artFoot: "DECIDE SMARTER",
+    cta: "Use now for free",
   },
   {
     id: "veta",
@@ -140,6 +142,7 @@ const venturesEn: Venture[] = [
     art: "veta",
     artLabel: "THE RIGHT PERSON. THE RIGHT ROLE.",
     artFoot: "A clearer way forward.",
+    cta: "Use now for free",
   },
   {
     id: "fresh",
@@ -159,7 +162,7 @@ const venturesZh: Venture[] = [
     id: "agro",
     name: "AgroMine Drones",
     tag: "自主系统 · 数据保护与信息技术治理",
-    body: "留任信息技术经理与数据保护官（2027），并为一家商业农业与矿业无人机运营商完成品牌、网站及投资者文件。",
+    body: "AgroMine Drones 信息技术经理与数据保护官，统筹支撑无人机作业的数字基础设施。优化软硬件方案，架构数据存储，并管理高性能计算。",
     domain: "agrominedrones.com",
     href: "https://agrominedrones.com",
     art: "agro",
@@ -169,13 +172,14 @@ const venturesZh: Venture[] = [
   {
     id: "navigator",
     name: "Risk Reward Navigator",
-    tag: "决策情报 · 风险建模",
-    body: "围绕 70 余个分析模型构建的交互式决策情报与战略风险评估平台。",
+    tag: "智能决策",
+    body: "智能决策平台。想得更好。决策更明智。持续学习。",
     domain: "riskrewardnavigator.lovable.app",
     href: "https://riskrewardnavigator.lovable.app",
     art: "navigator",
-    artLabel: "复杂之中见清晰",
-    artFoot: "70+ 战略模型",
+    artLabel: "想得更好",
+    artFoot: "决策更明智",
+    cta: "立即免费使用",
   },
   {
     id: "veta",
@@ -187,6 +191,7 @@ const venturesZh: Venture[] = [
     art: "veta",
     artLabel: "合适的人，合适的岗位",
     artFoot: "更清晰的下一步。",
+    cta: "立即免费使用",
   },
   {
     id: "fresh",

@@ -18,4 +18,4 @@ npm run build
 npm run preview
 ```
 
-`dist/` is a static build suitable for Netlify or Vercel. `netlify.toml` publishes that folder.
+`dist/` is a static build suitable for Netlify or Vercel. `netlify.toml` publishes that folder. A push to `main` on GitHub also publishes GitHub Pages at `https://mistermagaya-cpu.github.io/bruce-nigel-magaya/`.

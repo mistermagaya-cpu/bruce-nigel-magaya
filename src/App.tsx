@@ -281,7 +281,11 @@ function Ventures({ text }: { text: SiteCopy }) {
             href={venture.href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${venture.name}. ${text.ventures.open}`}
+            aria-label={
+              venture.cta
+                ? `${venture.name}. ${venture.cta}. ${text.ventures.open}`
+                : `${venture.name}. ${text.ventures.open}`
+            }
           >
             <ProjectArt venture={venture} />
             <div className="project-info">
@@ -293,6 +297,7 @@ function Ventures({ text }: { text: SiteCopy }) {
               </div>
               <span className="project-tag">{venture.tag}</span>
               <p>{venture.body}</p>
+              {venture.cta ? <span className="project-cta">{venture.cta}</span> : null}
               <span className="project-domain">
                 {venture.domain}
                 <Icon name="arrow" size={12} />

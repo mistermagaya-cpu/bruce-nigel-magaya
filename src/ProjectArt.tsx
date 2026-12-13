@@ -1,34 +1,96 @@
-import type { Venture } from "./copy";
+import { useEffect, useRef } from "react";
+import type { Venture, VentureArt } from "./copy";
 
 type ProjectArtProps = {
   venture: Venture;
 };
 
+function loopSlug(art: VentureArt): string {
+  switch (art) {
+    case "agro":
+      return "agromine";
+    case "fresh":
+      return "freshpetals";
+    case "veta":
+      return "vetacv";
+    case "navigator":
+      return "rrn";
+    default: {
+      const exhaustive: never = art;
+      throw new Error(`Unhandled venture art: ${String(exhaustive)}`);
+    }
+  }
+}
+
+function loopAsset(art: VentureArt, kind: "webm" | "mp4" | "poster"): string {
+  const slug = loopSlug(art);
+  const file = kind === "poster" ? `${slug}-art-poster.jpg` : `${slug}-art.${kind}`;
+  return `${import.meta.env.BASE_URL}venture-loops/${slug}/${file}`;
+}
+
+function VentureLoop({ art }: { art: VentureArt }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduce.matches) {
+      video.removeAttribute("autoplay");
+      video.pause();
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            void video.play().catch(() => undefined);
+          } else {
+            video.pause();
+          }
+        }
+      },
+      { threshold: 0.1 },
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <video
+      ref={videoRef}
+      className="venture-loop"
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      poster={loopAsset(art, "poster")}
+    >
+      <source src={loopAsset(art, "webm")} type="video/webm" />
+      <source src={loopAsset(art, "mp4")} type="video/mp4" />
+    </video>
+  );
+}
+
 export function ProjectArt({ venture }: ProjectArtProps) {
+  const poster = loopAsset(venture.art, "poster");
   switch (venture.art) {
     case "agro":
       return (
-        <div className="project-art agromine" aria-hidden="true">
-          <div className="field-lines" />
+        <div className="project-art agromine" style={{ backgroundImage: `url("${poster}")` }} aria-hidden="true">
+          <VentureLoop art={venture.art} />
           <div className="project-art-label">{venture.artLabel}</div>
           <div className="agro-wordmark">
             AgroMine
             <span>DRONES</span>
           </div>
-          <svg className="drone-art" viewBox="0 0 220 150" fill="none">
-            <path d="M74 53L147 100M147 53L74 100" stroke="#dddcc6" strokeWidth="7" />
-            <rect x="93" y="62" width="35" height="28" rx="9" fill="#e8e7d2" />
-            <ellipse cx="70" cy="50" rx="29" ry="9" stroke="#e8e7d2" strokeWidth="2" />
-            <ellipse cx="151" cy="50" rx="29" ry="9" stroke="#e8e7d2" strokeWidth="2" />
-            <ellipse cx="70" cy="104" rx="29" ry="9" stroke="#e8e7d2" strokeWidth="2" />
-            <ellipse cx="151" cy="104" rx="29" ry="9" stroke="#e8e7d2" strokeWidth="2" />
-          </svg>
         </div>
       );
     case "fresh":
       return (
-        <div className="project-art freshpetals" aria-hidden="true">
-          <div className="architecture-lines" />
+        <div className="project-art freshpetals" style={{ backgroundImage: `url("${poster}")` }} aria-hidden="true">
+          <VentureLoop art={venture.art} />
           <div className="project-art-label">{venture.artLabel}</div>
           <div className="fresh-wordmark">
             <span className="fresh-symbol">FP</span>
@@ -45,24 +107,14 @@ export function ProjectArt({ venture }: ProjectArtProps) {
       );
     case "veta":
       return (
-        <div className="project-art vetacv" aria-hidden="true">
+        <div className="project-art vetacv" style={{ backgroundImage: `url("${poster}")` }} aria-hidden="true">
+          <VentureLoop art={venture.art} />
           <div className="project-art-label">{venture.artLabel}</div>
           <div className="veta-wordmark">
             Veta<span>CV</span>
             <svg className="veta-star" viewBox="0 0 40 40" aria-hidden="true">
               <path d="M20 2V38M2 20H38M7 7L33 33M7 33L33 7" stroke="currentColor" strokeWidth="3" />
             </svg>
-          </div>
-          <div className="cv-paper">
-            <div className="cv-avatar" />
-            <div className="cv-lines">
-              <i />
-              <i />
-              <i />
-            </div>
-            <span className="cv-check">
-              <CheckMark />
-            </span>
           </div>
           <div className="veta-chip">
             <CheckMark />
@@ -72,19 +124,13 @@ export function ProjectArt({ venture }: ProjectArtProps) {
       );
     case "navigator":
       return (
-        <div className="project-art navigator" aria-hidden="true">
+        <div className="project-art navigator" style={{ backgroundImage: `url("${poster}")` }} aria-hidden="true">
+          <VentureLoop art={venture.art} />
           <div className="project-art-label">{venture.artLabel}</div>
           <div className="navigator-wordmark">
             Risk Reward
             <br />
             <span>Navigator</span>
-          </div>
-          <div className="compass-art">
-            <div />
-            <svg viewBox="0 0 24 24" width="60" height="60" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true">
-              <path d="M13 5H19V11" />
-              <path d="M19 5L5 19" />
-            </svg>
           </div>
           <div className="art-bottom">
             {venture.artFoot}

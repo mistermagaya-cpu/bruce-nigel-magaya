@@ -576,26 +576,43 @@ a:focus-visible {
   height: 240px;
   padding: 24px 28px;
   overflow: hidden;
+  background-position: right center;
+  background-size: cover;
   transition: transform 0.3s;
+}
+
+.project-art .venture-loop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  pointer-events: none;
 }
 
 .project:hover .project-art { transform: translateY(-3px); }
 
-.project-art-label {
+.project-art-label,
+.fresh-wordmark,
+.veta-wordmark,
+.veta-chip,
+.navigator-wordmark {
   position: relative;
   z-index: 1;
+}
+
+.agro-wordmark,
+.art-bottom { z-index: 1; }
+
+.project-art-label {
   letter-spacing: 0.16em;
   font-size: 8px;
   font-weight: 550;
 }
 
-.agromine { color: #dce1c7; background: #263c31; }
-.field-lines {
-  position: absolute;
-  inset: -40% -10%;
-  background: repeating-linear-gradient(153deg, transparent 0 23px, #70836b44 24px 25px);
-  transform: rotate(-10deg);
-}
+.agromine { color: #dce1c7; background-color: #263c31; }
 .agro-wordmark {
   position: absolute;
   bottom: 28px;
@@ -610,30 +627,8 @@ a:focus-visible {
   font-size: 10px;
   letter-spacing: 0.42em;
 }
-.drone-art {
-  position: absolute;
-  top: 48px;
-  right: 8px;
-  width: 220px;
-  transform: rotate(-12deg);
-}
-
-.freshpetals { color: #334536; background: #dedccd; }
-.architecture-lines {
-  position: absolute;
-  right: -8px;
-  bottom: -35px;
-  width: 270px;
-  height: 250px;
-  border: 1px solid #a6a998;
-  opacity: 0.6;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 28px, #a6a99870 29px 30px),
-    repeating-linear-gradient(0deg, transparent 0 36px, #a6a99870 37px 38px);
-  transform: skewY(-20deg);
-}
+.freshpetals { color: #334536; background-color: #dedccd; }
 .fresh-wordmark {
-  position: relative;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -673,7 +668,7 @@ a:focus-visible {
   font-size: 8px;
 }
 
-.vetacv { color: #514967; background: #e9e7f0; }
+.vetacv { color: #514967; background-color: #e9e7f0; }
 .veta-wordmark {
   margin-top: 22px;
   font-size: 58px;
@@ -689,44 +684,6 @@ a:focus-visible {
   color: #87759e;
   vertical-align: middle;
 }
-.cv-paper {
-  position: absolute;
-  right: 32px;
-  bottom: -16px;
-  width: 132px;
-  height: 148px;
-  padding: 18px 14px;
-  background: #f9f8fb;
-  box-shadow: 0 8px 30px #51496714;
-  transform: rotate(9deg);
-}
-.cv-avatar {
-  width: 26px;
-  height: 26px;
-  margin-bottom: 14px;
-  border-radius: 50%;
-  background: #ded9e8;
-}
-.cv-lines i {
-  display: block;
-  width: 100%;
-  height: 4px;
-  margin-top: 10px;
-  background: #e3dfea;
-}
-.cv-lines i:last-child { width: 65%; }
-.cv-check {
-  position: absolute;
-  top: 22px;
-  right: 14px;
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #dadfcf;
-  color: #53644c;
-}
 .veta-chip {
   display: flex;
   align-items: center;
@@ -736,7 +693,7 @@ a:focus-visible {
   letter-spacing: 0.01em;
 }
 
-.navigator { color: #e8e7d9; background: #273e44; }
+.navigator { color: #e8e7d9; background-color: #273e44; }
 .navigator-wordmark {
   margin-top: 28px;
   font-family: var(--serif);
@@ -744,25 +701,6 @@ a:focus-visible {
   line-height: 1.02;
 }
 .navigator-wordmark > span { color: #c7c49e; }
-.compass-art {
-  position: absolute;
-  top: 28px;
-  right: 28px;
-  display: grid;
-  place-items: center;
-  width: 156px;
-  height: 156px;
-  border: 1px solid #8c9c9170;
-  border-radius: 50%;
-  background: repeating-conic-gradient(transparent 0deg 29deg, #93a09844 30deg, transparent 31deg);
-}
-.compass-art > div {
-  position: absolute;
-  inset: 18px;
-  border: 1px solid #8c9c9170;
-  border-radius: 50%;
-}
-.compass-art > svg { color: #c7c49e; transform: rotate(10deg); }
 
 .project-info { padding-top: 18px; }
 
@@ -812,6 +750,20 @@ a:focus-visible {
   font-size: 13.5px;
   line-height: 1.7;
 }
+
+.project-cta {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 14px;
+  padding: 8px 13px;
+  background: var(--accent);
+  color: #fff9ef;
+  font-size: 12px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+}
+
+.project:hover .project-cta { background: var(--accent-deep); }
 
 .project-domain {
   display: flex;
@@ -994,11 +946,8 @@ a:focus-visible {
   .hero { column-gap: 28px; }
   .hero h1 { font-size: 44px; }
   .contact-grid { gap: 36px; }
-  .drone-art { width: 170px; top: 64px; right: -8px; }
-  .compass-art { width: 120px; height: 120px; top: 36px; right: 12px; }
   .navigator-wordmark { font-size: 32px; }
   .veta-wordmark { font-size: 46px; }
-  .cv-paper { width: 104px; right: 12px; }
   .agro-wordmark { font-size: 36px; }
 }
 
@@ -1038,8 +987,6 @@ a:focus-visible {
   .service:last-child { border-bottom: 0; }
   .service:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
   .project-art { height: 220px; }
-  .drone-art { width: 190px; right: 0; opacity: 1; }
-  .compass-art { width: 130px; height: 130px; right: 16px; opacity: 1; }
   .contact-details .channel { grid-template-columns: 1fr 18px; }
   .contact-details span { grid-column: 1 / -1; }
   .contact-details strong { grid-column: 1; }
@@ -1071,4 +1018,5 @@ a:focus-visible {
     animation: none !important;
     transition: none !important;
   }
+  .venture-loop { display: none; }
 }
