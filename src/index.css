@@ -633,6 +633,16 @@ a:focus-visible {
   pointer-events: none;
 }
 
+.project-demo-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  background: #000;
+}
+
 .project:hover .project-art { transform: translateY(-3px); }
 
 .project-art-label,

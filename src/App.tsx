@@ -274,39 +274,85 @@ function Ventures({ text }: { text: SiteCopy }) {
         <p>{text.ventures.lede}</p>
       </div>
       <div className="projects-grid">
-        {text.ventures.items.map((venture) => (
+        {text.ventures.items.map((venture) =>
+          venture.demoVideo ? (
+            <article key={venture.id} className="project">
+              <video
+                className="project-demo-video"
+                controls
+                muted
+                loop
+                playsInline
+                preload="metadata"
+              >
+                <source
+                  src={`${import.meta.env.BASE_URL}${venture.demoVideo}`}
+                  type="video/webm"
+                />
+                Your browser does not support WebM video.
+              </video>
+              <ProjectInfo venture={venture} linked openLabel={text.ventures.open} />
+            </article>
+          ) : (
+            <a
+              key={venture.id}
+              className="project"
+              href={venture.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={
+                venture.cta
+                  ? `${venture.name}. ${venture.cta}. ${text.ventures.open}`
+                  : `${venture.name}. ${text.ventures.open}`
+              }
+            >
+              <ProjectArt venture={venture} />
+              <ProjectInfo venture={venture} openLabel={text.ventures.open} />
+            </a>
+          ),
+        )}
+      </div>
+    </section>
+  );
+}
+
+function ProjectInfo({
+  venture,
+  linked = false,
+  openLabel,
+}: {
+  venture: SiteCopy["ventures"]["items"][number];
+  linked?: boolean;
+  openLabel: string;
+}) {
+  return (
+    <div className="project-info">
+      <div className="project-title">
+        <h3>{venture.name}</h3>
+        {linked ? (
           <a
-            key={venture.id}
-            className="project"
+            className="project-arrow"
             href={venture.href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={
-              venture.cta
-                ? `${venture.name}. ${venture.cta}. ${text.ventures.open}`
-                : `${venture.name}. ${text.ventures.open}`
-            }
+            aria-label={`${venture.name}. ${openLabel}`}
           >
-            <ProjectArt venture={venture} />
-            <div className="project-info">
-              <div className="project-title">
-                <h3>{venture.name}</h3>
-                <span className="project-arrow">
-                  <Icon name="arrow" size={18} />
-                </span>
-              </div>
-              <span className="project-tag">{venture.tag}</span>
-              <p>{venture.body}</p>
-              {venture.cta ? <span className="project-cta">{venture.cta}</span> : null}
-              <span className="project-domain">
-                {venture.domain}
-                <Icon name="arrow" size={12} />
-              </span>
-            </div>
+            <Icon name="arrow" size={18} />
           </a>
-        ))}
+        ) : (
+          <span className="project-arrow">
+            <Icon name="arrow" size={18} />
+          </span>
+        )}
       </div>
-    </section>
+      <span className="project-tag">{venture.tag}</span>
+      <p>{venture.body}</p>
+      {venture.cta ? <span className="project-cta">{venture.cta}</span> : null}
+      <span className="project-domain">
+        {venture.domain}
+        <Icon name="arrow" size={12} />
+      </span>
+    </div>
   );
 }
 
