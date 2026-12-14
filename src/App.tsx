@@ -287,9 +287,9 @@ function Ventures({ text }: { text: SiteCopy }) {
               >
                 <source
                   src={`${import.meta.env.BASE_URL}${venture.demoVideo}`}
-                  type="video/webm"
+                  type="video/mp4"
                 />
-                Your browser does not support WebM video.
+                Your browser does not support MP4 video.
               </video>
               <ProjectInfo venture={venture} linked openLabel={text.ventures.open} />
             </article>

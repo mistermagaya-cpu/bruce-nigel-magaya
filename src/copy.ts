@@ -166,7 +166,7 @@ const venturesEn: Venture[] = [
     art: "navigator",
     artLabel: "AUDIO-REACTIVE VISUALIZER",
     artFoot: "",
-    demoVideo: "media/audio-eclipse-demo.webm",
+    demoVideo: "media/audio-eclipse-demo.mp4",
   },
 ];
 
@@ -227,7 +227,7 @@ const venturesZh: Venture[] = [
     art: "navigator",
     artLabel: "音频响应式可视化",
     artFoot: "",
-    demoVideo: "media/audio-eclipse-demo.webm",
+    demoVideo: "media/audio-eclipse-demo.mp4",
   },
 ];
 
