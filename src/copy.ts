@@ -28,6 +28,7 @@ export type Venture = {
   art: VentureArt;
   artLabel: string;
   artFoot: string;
+  demoVideo?: string;
   cta?: string;
 };
 
@@ -155,6 +156,18 @@ const venturesEn: Venture[] = [
     artLabel: "BUILT ON SOLID GROUND",
     artFoot: "ENGINEERING A BETTER TOMORROW",
   },
+  {
+    id: "audio-eclipse",
+    name: "Audio Eclipse",
+    tag: "AUDIO-REACTIVE WALLPAPER",
+    body: "An audio-reactive ferrofluid and orbital track visualizer built for Lively Wallpaper.",
+    domain: "github.com/mistermagaya-cpu/Audio-Eclipse",
+    href: "https://github.com/mistermagaya-cpu/Audio-Eclipse",
+    art: "navigator",
+    artLabel: "AUDIO-REACTIVE VISUALIZER",
+    artFoot: "",
+    demoVideo: "media/audio-eclipse-demo.mp4",
+  },
 ];
 
 const venturesZh: Venture[] = [
@@ -203,6 +216,18 @@ const venturesZh: Venture[] = [
     art: "fresh",
     artLabel: "立足实地",
     artFoot: "工程，面向更好的明天",
+  },
+  {
+    id: "audio-eclipse",
+    name: "Audio Eclipse",
+    tag: "音频响应式壁纸",
+    body: "为 Lively Wallpaper 打造的音频响应式铁磁流体与轨道可视化效果。",
+    domain: "github.com/mistermagaya-cpu/Audio-Eclipse",
+    href: "https://github.com/mistermagaya-cpu/Audio-Eclipse",
+    art: "navigator",
+    artLabel: "音频响应式可视化",
+    artFoot: "",
+    demoVideo: "media/audio-eclipse-demo.mp4",
   },
 ];
 
