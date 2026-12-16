@@ -633,17 +633,27 @@ a:focus-visible {
   pointer-events: none;
 }
 
-.project-demo-video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  height: auto;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 12px;
-  background: #000;
+.project:hover .project-art { transform: translateY(-3px); }
+
+.eclipse-line {
+  max-width: 760px;
+  margin: 28px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.7;
 }
 
-.project:hover .project-art { transform: translateY(-3px); }
+.eclipse-line strong {
+  color: var(--ink);
+  font-weight: 550;
+}
+
+.eclipse-line a {
+  color: var(--accent);
+  font-weight: 550;
+}
+
+.eclipse-line a:hover { color: var(--accent-deep); }
 
 .project-art-label,
 .fresh-wordmark,

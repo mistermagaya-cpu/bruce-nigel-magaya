@@ -274,76 +274,42 @@ function Ventures({ text }: { text: SiteCopy }) {
         <p>{text.ventures.lede}</p>
       </div>
       <div className="projects-grid">
-        {text.ventures.items.map((venture) =>
-          venture.demoVideo ? (
-            <article key={venture.id} className="project">
-              <video
-                className="project-demo-video"
-                controls
-                muted
-                loop
-                playsInline
-                preload="metadata"
-              >
-                <source
-                  src={`${import.meta.env.BASE_URL}${venture.demoVideo}`}
-                  type="video/mp4"
-                />
-                Your browser does not support MP4 video.
-              </video>
-              <ProjectInfo venture={venture} linked openLabel={text.ventures.open} />
-            </article>
-          ) : (
-            <a
-              key={venture.id}
-              className="project"
-              href={venture.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={
-                venture.cta
-                  ? `${venture.name}. ${venture.cta}. ${text.ventures.open}`
-                  : `${venture.name}. ${text.ventures.open}`
-              }
-            >
-              <ProjectArt venture={venture} />
-              <ProjectInfo venture={venture} openLabel={text.ventures.open} />
-            </a>
-          ),
-        )}
+        {text.ventures.items.map((venture) => (
+          <a
+            key={venture.id}
+            className="project"
+            href={venture.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={
+              venture.cta
+                ? `${venture.name}. ${venture.cta}. ${text.ventures.open}`
+                : `${venture.name}. ${text.ventures.open}`
+            }
+          >
+            <ProjectArt venture={venture} />
+            <ProjectInfo venture={venture} />
+          </a>
+        ))}
       </div>
+      <p className="eclipse-line">
+        <strong>{text.ventures.eclipse.name}.</strong> {text.ventures.eclipse.body}{" "}
+        <a href={text.ventures.eclipse.href} target="_blank" rel="noopener noreferrer">
+          {text.ventures.eclipse.cta}
+        </a>
+      </p>
     </section>
   );
 }
 
-function ProjectInfo({
-  venture,
-  linked = false,
-  openLabel,
-}: {
-  venture: SiteCopy["ventures"]["items"][number];
-  linked?: boolean;
-  openLabel: string;
-}) {
+function ProjectInfo({ venture }: { venture: SiteCopy["ventures"]["items"][number] }) {
   return (
     <div className="project-info">
       <div className="project-title">
         <h3>{venture.name}</h3>
-        {linked ? (
-          <a
-            className="project-arrow"
-            href={venture.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${venture.name}. ${openLabel}`}
-          >
-            <Icon name="arrow" size={18} />
-          </a>
-        ) : (
-          <span className="project-arrow">
-            <Icon name="arrow" size={18} />
-          </span>
-        )}
+        <span className="project-arrow">
+          <Icon name="arrow" size={18} />
+        </span>
       </div>
       <span className="project-tag">{venture.tag}</span>
       <p>{venture.body}</p>

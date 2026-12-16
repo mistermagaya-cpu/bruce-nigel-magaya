@@ -28,7 +28,6 @@ export type Venture = {
   art: VentureArt;
   artLabel: string;
   artFoot: string;
-  demoVideo?: string;
   cta?: string;
 };
 
@@ -75,6 +74,7 @@ export type SiteCopy = {
     lede: string;
     open: string;
     items: Venture[];
+    eclipse: { name: string; body: string; cta: string; href: string };
   };
   bridge: {
     title: string;
@@ -156,18 +156,6 @@ const venturesEn: Venture[] = [
     artLabel: "BUILT ON SOLID GROUND",
     artFoot: "ENGINEERING A BETTER TOMORROW",
   },
-  {
-    id: "audio-eclipse",
-    name: "Audio Eclipse",
-    tag: "AUDIO-REACTIVE WALLPAPER",
-    body: "An audio-reactive ferrofluid and orbital track visualizer built for Lively Wallpaper.",
-    domain: "github.com/mistermagaya-cpu/Audio-Eclipse",
-    href: "https://github.com/mistermagaya-cpu/Audio-Eclipse",
-    art: "navigator",
-    artLabel: "AUDIO-REACTIVE VISUALIZER",
-    artFoot: "",
-    demoVideo: "media/audio-eclipse-demo.mp4",
-  },
 ];
 
 const venturesZh: Venture[] = [
@@ -216,18 +204,6 @@ const venturesZh: Venture[] = [
     art: "fresh",
     artLabel: "立足实地",
     artFoot: "工程，面向更好的明天",
-  },
-  {
-    id: "audio-eclipse",
-    name: "Audio Eclipse",
-    tag: "音频响应式壁纸",
-    body: "为 Lively Wallpaper 打造的音频响应式铁磁流体与轨道可视化效果。",
-    domain: "github.com/mistermagaya-cpu/Audio-Eclipse",
-    href: "https://github.com/mistermagaya-cpu/Audio-Eclipse",
-    art: "navigator",
-    artLabel: "音频响应式可视化",
-    artFoot: "",
-    demoVideo: "media/audio-eclipse-demo.mp4",
   },
 ];
 
@@ -322,6 +298,12 @@ export const copy: Record<Locale, SiteCopy> = {
       lede: "Systems and mandates already in market.",
       open: "Opens in a new tab",
       items: venturesEn,
+      eclipse: {
+        name: "Audio Eclipse",
+        body: "A free live wallpaper: the song you're playing draws a ferrofluid eclipse around the album, and earlier tracks orbit it as asteroids.",
+        cta: "Download free",
+        href: "https://bnigelmagaya.gumroad.com/l/audioeclipsewallpaper",
+      },
     },
     bridge: {
       title: "Looking for Local SME Packages?",
@@ -471,6 +453,12 @@ export const copy: Record<Locale, SiteCopy> = {
       lede: "已经进入市场的系统与受托职责。",
       open: "在新标签页中打开",
       items: venturesZh,
+      eclipse: {
+        name: "Audio Eclipse",
+        body: "一款免费动态壁纸：正在播放的歌曲会在专辑周围拉出铁磁流体日食，更早的曲目则作为小行星环绕。",
+        cta: "免费下载",
+        href: "https://bnigelmagaya.gumroad.com/l/audioeclipsewallpaper",
+      },
     },
     bridge: {
       title: "在找本地中小企业套餐？",
